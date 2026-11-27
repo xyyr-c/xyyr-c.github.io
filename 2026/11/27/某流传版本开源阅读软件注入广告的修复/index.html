@@ -1,0 +1,1238 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/xyyr.png">
+  <link rel="icon" href="/img/xyyr.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="xyyr">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="某流传版本开源阅读软件注入广告的修复 开源阅读书源不够用了，去找了一批书源导入，但是我的阅读突然开始右下角出现横幅广告了？？？ 这在外面要是不小心点进去就太尴尬了，正好用rea、codex、adb配我的手机+雷电模拟器进行补丁去广告 先自己尝试了一下，开算法助手的时候广告就不出来了，等广告出来了再开，抓取不到对应的类名。。。罢了罢了，不班门弄斧了，交给ai来调试和查找 最终ai成功修补，并且也不再">
+<meta property="og:type" content="article">
+<meta property="og:title" content="某流传版本开源阅读软件注入广告的修复">
+<meta property="og:url" content="https://xyyr-c.github.io/2026/11/27/%E6%9F%90%E6%B5%81%E4%BC%A0%E7%89%88%E6%9C%AC%E5%BC%80%E6%BA%90%E9%98%85%E8%AF%BB%E8%BD%AF%E4%BB%B6%E6%B3%A8%E5%85%A5%E5%B9%BF%E5%91%8A%E7%9A%84%E4%BF%AE%E5%A4%8D/index.html">
+<meta property="og:site_name" content="xyyr">
+<meta property="og:description" content="某流传版本开源阅读软件注入广告的修复 开源阅读书源不够用了，去找了一批书源导入，但是我的阅读突然开始右下角出现横幅广告了？？？ 这在外面要是不小心点进去就太尴尬了，正好用rea、codex、adb配我的手机+雷电模拟器进行补丁去广告 先自己尝试了一下，开算法助手的时候广告就不出来了，等广告出来了再开，抓取不到对应的类名。。。罢了罢了，不班门弄斧了，交给ai来调试和查找 最终ai成功修补，并且也不再">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-27T15:02:46.797Z">
+<meta property="article:modified_time" content="2026-11-27T15:02:38.419Z">
+<meta property="article:author" content="xyyr">
+<meta property="article:tag" content="android">
+<meta property="article:tag" content="reverse-engineering">
+<meta property="article:tag" content="apk">
+<meta property="article:tag" content="adware">
+<meta property="article:tag" content="malware-analysis">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>某流传版本开源阅读软件注入广告的修复 - xyyr</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/links.css">
+<link rel="stylesheet" href="/css/scrollAnimation.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"xyyr-c.github.io","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>xyyr</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/" target="_self">
+                <i class="iconfont icon-link-fill"></i>
+                <span>友链</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/post.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="某流传版本开源阅读软件注入广告的修复"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-27 23:02" pubdate>
+          2026年11月27日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          7.4k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          63 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">某流传版本开源阅读软件注入广告的修复</h1>
+            
+              <p id="updated-time" class="note note-info" style="">
+                
+                  
+                    本文最后更新于 2026年11月27日 晚上
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="某流传版本开源阅读软件注入广告的修复"><a href="#某流传版本开源阅读软件注入广告的修复" class="headerlink" title="某流传版本开源阅读软件注入广告的修复"></a>某流传版本开源阅读软件注入广告的修复</h1><blockquote>
+<p>开源阅读书源不够用了，去找了一批书源导入，但是我的阅读突然开始右下角出现横幅广告了？？？</p>
+<p>这在外面要是不小心点进去就太尴尬了，正好用rea、codex、adb配我的手机+雷电模拟器进行补丁去广告</p>
+<p>先自己尝试了一下，开算法助手的时候广告就不出来了，等广告出来了再开，抓取不到对应的类名。。。罢了罢了，不班门弄斧了，交给ai来调试和查找</p>
+<p>最终ai成功修补，并且也不再被手机报毒说是危险软件了</p>
+</blockquote>
+<h2 id="写在前面"><a href="#写在前面" class="headerlink" title="写在前面"></a>写在前面</h2><p>本文记录一次从“阅读时偶尔外跳广告”开始，到确认 APK 启动注入层、完成脱机剥离、迁移实体机数据、验证广告入口消失，并继续处理无线网络兼容问题的完整过程。</p>
+<p>它不是一篇只给最终补丁的教程，而是一份按时间顺序展开的故障复盘。中间包含若干被后续证据推翻的判断。保留这些判断和失败安装，是因为它们说明了为什么要从书源表象追到进程启动路径。</p>
+<p>本文公开版本做了去标识化处理：</p>
+<ul>
+<li>不包含本机绝对路径或目录结构；</li>
+<li>不包含 ADB 设备序列号、模拟器编号、无线 SSID 或局域网地址；</li>
+<li>不列个人书架中的具体书名、阅读进度和搜索记录；</li>
+<li>命令使用 <code>$ADB</code>、<code>$DEVICE</code>、<code>$APK</code>、<code>$BACKUP</code> 等占位符；</li>
+<li>只保留分析所需的包名、版本、方法名、日志字段和文件哈希。</li>
+</ul>
+<p>最终样本为：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>应用包名</td>
+<td><code>io.legado.app.release</code></td>
+</tr>
+<tr>
+<td>版本名</td>
+<td><code>3.24.042718</code></td>
+</tr>
+<tr>
+<td>versionCode</td>
+<td><code>15344</code></td>
+</tr>
+<tr>
+<td>原始 APK SHA-256</td>
+<td><code>C5A54E7AF678024285D8373931CE8D8A3C32788AC7D07818F507D95329D16DF1</code></td>
+</tr>
+</tbody></table>
+<p>本文讨论的修复边界是“阻断已确认的启动注入广告层并恢复阅读数据”。它不是官方签名重建，不等同于清除安装包内全部推广文案，也不等于对任意书源网页提供浏览器沙箱。</p>
+<h2 id="结论摘要"><a href="#结论摘要" class="headerlink" title="结论摘要"></a>结论摘要</h2><p>这个流传版本的首个显著广告风险并不只来自书源。它至少包含三条彼此不同的路径：</p>
+<ol>
+<li><strong>APK 启动注入层</strong>：应用主类继承被注入框架接管的基类，生命周期中执行插件初始化与 PMS 相关 Hook。</li>
+<li><strong>独立广告展示层</strong>：<code>com.google.stat.StatCore</code> 在空书架时也会初始化，创建展示窗口并上报 <code>show</code>。</li>
+<li><strong>书源与 WebView 内容</strong>：某个书源页面可能包含动态脚本、外跳链接或强制 WebView 渲染路径。这条路径需要单独治理，不能用来解释所有弹窗。</li>
+</ol>
+<p>最初“导入大书源包后出现广告”是有效线索，但它只能说明时间相关性，不能直接证明根因。真正把范围收窄的证据是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs text">空书架 + 无用户操作<br>  -&gt; StatCore.onWindowCreated<br>  -&gt; StatCore.showGameAdView<br>  -&gt; eventType=&#x27;show&#x27; 上报<br></code></pre></td></tr></table></figure>
+
+<p>当展示层能在没有书、没有章节请求的情况下启动，书源就不再是必要条件。因此优先隔离 APK 的注入生命周期，而不是继续逐条删书源。</p>
+<p>最终采用一种小范围、静态生效的修补：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs text">io.legado.app.App<br>  extends com.sadfxg.fasg.App<br><br>com.sadfxg.fasg.App.attachBaseContext()<br>  -&gt; 仅调用 Application.attachBaseContext()<br>  -&gt; 保存必要的 context 引用<br><br>com.sadfxg.fasg.App.onCreate()<br>  -&gt; 仅调用 Application.onCreate()<br></code></pre></td></tr></table></figure>
+
+<p>原注入方法保留在 DEX 中，但改成生命周期不可达的方法。修补只替换 <code>classes4.dex</code>，不改 Manifest、资源表、正常 Legado 业务 DEX 或数据文件。重签名后，在无 root、无 LSPosed、无 Frida 的实体机上完成安装和数据恢复。</p>
+<p>复测结果：</p>
+<ul>
+<li>连续多次冷启动没有新增 <code>StatCore</code>、<code>ADView</code> 或广告 <code>show</code> 日志；</li>
+<li>书架、书源、替换规则、阅读进度恢复成功；</li>
+<li>普通 HTTP 与 HTTPS 书源可正常阅读；</li>
+<li>没有因为修补引入启动崩溃；</li>
+<li>安装包内推广文案仍保留，这是本次刻意不处理的范围；</li>
+<li>后出现的无线网络加载慢问题另行排查，不能归入广告层修复。</li>
+</ul>
+<h2 id="分析原则与证据边界"><a href="#分析原则与证据边界" class="headerlink" title="分析原则与证据边界"></a>分析原则与证据边界</h2><p>这次调查区分四类事实：</p>
+<table>
+<thead>
+<tr>
+<th>证据类型</th>
+<th>能回答的问题</th>
+<th>不能回答的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>静态反编译</td>
+<td>类关系、字符串、Manifest、资源、可疑方法</td>
+<td>某段代码此刻是否真的执行</td>
+</tr>
+<tr>
+<td>运行时日志</td>
+<td>某入口是否执行、是否上报、是否崩溃</td>
+<td>日志没有出现的未来行为</td>
+</tr>
+<tr>
+<td>网络&#x2F;界面观察</td>
+<td>是否发生外跳、请求走向、页面状态</td>
+<td>单一域名是否涵盖全部后端</td>
+</tr>
+<tr>
+<td>哈希与签名</td>
+<td>样本身份、来源差异、可复核性</td>
+<td>代码是否安全</td>
+</tr>
+</tbody></table>
+<p>关键原则是“观测”与“推断”分开写：</p>
+<ul>
+<li>看到 <code>assets</code> 中嵌入 APK，只能确认载荷存在；</li>
+<li>看到远程弹窗模型字段，只能确认具备能力；</li>
+<li>看到 <code>StatCore</code> 日志，才确认这次进程执行了相应入口；</li>
+<li>屏幕上没看到窗口，不能否定 <code>show</code> 上报；</li>
+<li>某个书源页面含外跳代码，不能自动推导出所有广告都来自该页面。</li>
+</ul>
+<p>为避免把分析过程变成隐私泄露，本次不保存或展示广告图片，只保留文本、日志字段、代码片段、函数名和哈希。所有界面检查通过 UI 文本层级完成。</p>
+<h2 id="起始现象"><a href="#起始现象" class="headerlink" title="起始现象"></a>起始现象</h2><p>最初的现象是不稳定横幅广告，和阅读过程中偶尔跳转到外部浏览器。之后又观察到与推广内容有关的页面和空书架文案，问题呈现出几种不同表象：</p>
+<ol>
+<li><strong>阅读时外跳</strong>：浏览器由阅读应用主动拉起，而不是浏览器自行启动。</li>
+<li><strong>空书架推广文案</strong>：即使没有书，页面仍出现与源码默认文案不一致的推广内容。</li>
+<li><strong>看不到弹窗但存在展示记录</strong>：日志中出现广告 <code>show</code>，屏幕上却未必有可见窗口。</li>
+<li><strong>流量与无线网络差异</strong>：后期出现无线网络下书源请求超时，切到蜂窝网络后可继续加载。</li>
+<li><strong>书源包的时间相关性</strong>：导入大批书源后问题明显，容易把书源误判为唯一根因。</li>
+</ol>
+<p>这些表象的故障面不同。把它们都叫“广告”会掩盖真正的因果链，因此后续先做分层，再判断优先级。</p>
+<h3 id="第一版假设：恶意或高风险书源"><a href="#第一版假设：恶意或高风险书源" class="headerlink" title="第一版假设：恶意或高风险书源"></a>第一版假设：恶意或高风险书源</h3><p>最初重点检查一组包含大量条目的书源包。静态统计如下：</p>
+<table>
+<thead>
+<tr>
+<th>规则特征</th>
+<th align="right">条目数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>总书源数</td>
+<td align="right">1,473</td>
+</tr>
+<tr>
+<td>显式包含 WebView 规则</td>
+<td align="right">174</td>
+</tr>
+<tr>
+<td>含有 JavaScript 规则</td>
+<td align="right">649</td>
+</tr>
+<tr>
+<td>含远程请求接口</td>
+<td align="right">424</td>
+</tr>
+<tr>
+<td>含直接页面跳转模式</td>
+<td align="right">3</td>
+</tr>
+</tbody></table>
+<p>这些数量说明导入包显著扩大了 WebView、脚本和网络请求面，但数量本身不能证明恶意。一个合法阅读应用也会大量使用网页和动态规则。</p>
+<p>当时重点检查的书源包含以下正文规则：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">content   = id.booktxt@html<br>next rule = id.next_url@href<br></code></pre></td></tr></table></figure>
+
+<p>该规则没有显式 <code>webView</code> 标记，正文来自普通 HTTP 获取与 HTML 解析。站点页面引用的一个 JavaScript 文件则具备动态脚本、<code>fetch + eval</code>、WebSocket 和远程 <code>eval</code> 能力，SHA-256 为：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">6E1465E08CADF88E430F062C4B99261BF57EE81C1A20B74E1EB8053F97D8974A<br></code></pre></td></tr></table></figure>
+
+<p>这说明站点存在高风险脚本入口，但只能证明“页面引用了”它。当前正文规则没有 <code>webView:true</code>，不能直接说这段脚本已在阅读应用的 WebView 内执行。</p>
+<p>另一个书源则明确带有：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">chapterUrl = href##$##,&#123;&#x27;webView&#x27;: true&#125;<br>content    = .con@html<br></code></pre></td></tr></table></figure>
+
+<p>这条路径会扩大 WebView 执行面，但同样不足以解释空书架时的独立广告展示。</p>
+<h3 id="第一版假设为什么不够"><a href="#第一版假设为什么不够" class="headerlink" title="第一版假设为什么不够"></a>第一版假设为什么不够</h3><p>如果只按书源逐项禁用，会遇到三个问题：</p>
+<ul>
+<li>只禁用一个源，旧书仍保留其 origin，可能继续走原 URL；</li>
+<li>只改正文规则，不能约束 WebView 中加载的第三方脚本；</li>
+<li>只封一个域名，无法覆盖随机子域或动态配置。</li>
+</ul>
+<p>更关键的是：在没有任何书、没有用户点击章节的情况下，广告展示层仍会初始化。因此书源可以是一个风险入口，却不可能是所有广告触发条件的必要条件。</p>
+<p>这一步把调查从“清哪些源”转向“APK 启动后执行了什么”。</p>
+<h2 id="样本身份与第三方签名"><a href="#样本身份与第三方签名" class="headerlink" title="样本身份与第三方签名"></a>样本身份与第三方签名</h2><p>原始样本的关键静态属性：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs text">package       = io.legado.app.release<br>versionName   = 3.24.042718<br>versionCode   = 15344<br>size          = 21,439,804 bytes<br>sha256        = C5A54E7AF678024285D8373931CE8D8A3C32788AC7D07818F507D95329D16DF1<br></code></pre></td></tr></table></figure>
+
+<p>APK 签名区包含非标准注入痕迹：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">META-INF/INJECT.RSA<br>META-INF/INJECT.SF<br></code></pre></td></tr></table></figure>
+
+<p>证书主体与签发者相同：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">CN=inject.keystore, OU=inject, O=inject, L=inject, ST=inject, C=inject<br></code></pre></td></tr></table></figure>
+
+<p>证书 SHA-256 指纹：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">28:AF:A9:6D:E6:22:96:EF:3B:75:98:B2:7D:00:B6:73:<br>92:0D:3E:0B:F5:FA:D9:C9:5A:D4:EF:8D:E5:D8:DF:99<br></code></pre></td></tr></table></figure>
+
+<p>这是一个 1024 位 RSA 自签证书，签名算法为 <code>SHA256withRSA</code>。它能证明这个 APK 不是常规上游发布签名，但不能单独证明某个攻击者身份。</p>
+<p>在没有可信官方同版本样本逐文件 diff 的情况下，分析采用保守判断：</p>
+<blockquote>
+<p>该样本是带第三方注入与重打包痕迹的高风险构建，不能按官方签名应用<br>对待，也不能仅凭包名相同就当作原版。</p>
+</blockquote>
+<p>这为后续决定“先隔离 APK、再处理书源”提供了第一层依据。</p>
+<h2 id="清单层面的能力检查"><a href="#清单层面的能力检查" class="headerlink" title="清单层面的能力检查"></a>清单层面的能力检查</h2><p>Manifest 和代码能确认三类能力，但它们与“本次广告一定由哪个 SDK 展示”是不同问题。</p>
+<h3 id="广告标识与统计"><a href="#广告标识与统计" class="headerlink" title="广告标识与统计"></a>广告标识与统计</h3><p>清单中存在：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs text">com.google.android.gms.permission.AD_ID<br>android.permission.ACCESS_ADSERVICES_ATTRIBUTION<br>android.permission.ACCESS_ADSERVICES_AD_ID<br>com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE<br></code></pre></td></tr></table></figure>
+
+<p>同时注册了 Firebase Analytics、Remote Config、Performance、Sessions 等组件。代码中存在读取 Google Advertising ID 的服务绑定路径。</p>
+<p>能下的结论：</p>
+<ul>
+<li>应用具备读取广告 ID 的能力；</li>
+<li>应用包含远程配置和统计组件；</li>
+<li>这不等于已经找到某个标准广告平台 SDK 的展示调用。</li>
+</ul>
+<h3 id="常见广告展示-SDK-的有界负向检索"><a href="#常见广告展示-SDK-的有界负向检索" class="headerlink" title="常见广告展示 SDK 的有界负向检索"></a>常见广告展示 SDK 的有界负向检索</h3><p>对反编译源码按明确类名和方法名检查，未命中：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs text">com.google.android.gms.ads.AdRequest<br>InterstitialAd<br>RewardedAd<br>MobileAds.initialize<br>com.applovin<br>com.unity3d.ads<br>com.ironsource<br>com.mbridge<br>com.bytedance.sdk<br></code></pre></td></tr></table></figure>
+
+<p><code>AdView</code> 的命中主要属于 ExoPlayer 媒体接口，不能等同于广告横幅控件。</p>
+<p>这是一项有边界的负向证据：JADX 仍有反编译失败的方法，动态插件也可能不在静态源码里。因此结论只能写到：</p>
+<blockquote>
+<p>未发现常见的 AdMob&#x2F;AppLovin&#x2F;Unity 等直接展示调用，不能据此说 APK<br>没有广告能力，因为运行时已经出现自有展示层。</p>
+</blockquote>
+<h2 id="启动类被注入框架接管"><a href="#启动类被注入框架接管" class="headerlink" title="启动类被注入框架接管"></a>启动类被注入框架接管</h2><p>真正的结构性问题在应用类继承链：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">io.legado.app.App<br>  extends com.sadfxg.fasg.App<br></code></pre></td></tr></table></figure>
+
+<p>原业务类 <code>io.legado.app.App</code> 的 <code>attachBaseContext()</code> 和 <code>onCreate()</code> 都会调用 <code>super</code>，所以父类的注入逻辑位于正常应用启动路径上。</p>
+<p>注入基类包含：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs text">attachBaseContext()<br>  -&gt; attachBaseContext2()<br>  -&gt; initFeature(...)<br><br>onCreate()<br>  -&gt; onCreate2()<br>  -&gt; featureHookPms(...)<br>  -&gt; 插件/动态代码初始化<br></code></pre></td></tr></table></figure>
+
+<p>这里不是“某个孤立工具类永远不会被调用”。只要应用启动，主类就会沿继承链进入它。</p>
+<h3 id="动态加载与代理组件"><a href="#动态加载与代理组件" class="headerlink" title="动态加载与代理组件"></a>动态加载与代理组件</h3><p>对其他类的静态检查还发现：</p>
+<ul>
+<li><code>BaseDexClassLoader</code>、反射和应用类加载器的组合使用；</li>
+<li><code>com.px.FService</code>、<code>FContentProvider</code>、<code>FBroadcastReceiver</code> 一类代理组件通过真实类名加载目标对象；</li>
+<li>PMS 相关 Hook 方法；</li>
+<li>应用上下文建立阶段的特性初始化。</li>
+</ul>
+<p>这些证据共同说明：注入层不是普通统计库的包装，而是会影响组件解析和类加载行为。仅凭 Manifest 清理权限无法消除它。</p>
+<h3 id="包内嵌套载荷"><a href="#包内嵌套载荷" class="headerlink" title="包内嵌套载荷"></a>包内嵌套载荷</h3><p><code>assets</code> 中一个不具常规扩展名的文件实际以 ZIP&#x2F;APK 文件头开始。提取后可看到：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs text">AndroidManifest.xml<br>classes.dex<br>resources.arsc<br></code></pre></td></tr></table></figure>
+
+<p>载荷 SHA-256：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">75C328022AF1B7D4A613AF59DF5F5DC46311AA6FF7D9FBD4AE7B32ED5428BC31<br></code></pre></td></tr></table></figure>
+
+<p>资源名称包含：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs text">cloudinject_common_dialog<br>cloudinject_ios_dialog<br>cloudinject_input_*<br>cloudinject_password<br>cloudinject_register<br></code></pre></td></tr></table></figure>
+
+<p>这确认了独立载荷存在，且包含弹窗&#x2F;输入类界面资源。它<strong>不</strong>证明本次一定执行了该载荷，也不证明所有广告都来自它。下一步仍要看运行时调用链。</p>
+<h3 id="远程弹窗模型"><a href="#远程弹窗模型" class="headerlink" title="远程弹窗模型"></a>远程弹窗模型</h3><p>注入相关代码中存在远程对话框模型，字段包括：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs text">title<br>message<br>cancelText / cancelActionType<br>neutralText / neutralActionType<br>shareContent / shareCount<br>themeColor / showType<br></code></pre></td></tr></table></figure>
+
+<p>动作类型包含浏览器、QQ 群、QQ、复制和分享一类入口。</p>
+<p>这能证明“具备被远程数据填充并展示推广对话框的代码能力”。它不能单独证明当前服务器已经下发某个内容，也不能直接证明某次外跳来自这个模型。</p>
+<h2 id="从静态证据到运行时调用链"><a href="#从静态证据到运行时调用链" class="headerlink" title="从静态证据到运行时调用链"></a>从静态证据到运行时调用链</h2><p>静态分析给出的候选很多，但运行时才把优先级确定下来。</p>
+<h3 id="空书架仍启动独立广告层"><a href="#空书架仍启动独立广告层" class="headerlink" title="空书架仍启动独立广告层"></a>空书架仍启动独立广告层</h3><p>在空书架环境冷启动应用后，日志出现：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs text">D StatCore: &#123;&quot;id&quot;:107,...,&quot;disableT&quot;:0,&quot;secondAd&quot;:&#123;...&#125;&#125;<br>D StatCore: TReportBean&#123;adId=124, eventType=&#x27;show&#x27;, ...&#125;, result: success<br>D StatCore: TReportBean&#123;adId=107, eventType=&#x27;show&#x27;, ...&#125;, result: success<br></code></pre></td></tr></table></figure>
+
+<p>同一时刻窗口栈中未必有可见的 <code>ADView</code>。这说明存在“屏幕不可见但已上报”的情况，验收不能只看截图。</p>
+<h3 id="调用链"><a href="#调用链" class="headerlink" title="调用链"></a>调用链</h3><p>日志与窗口归属共同指向：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs text">com.google.stat.StatCore.onWindowCreated<br>  -&gt; com.google.stat.StatCore.showGameAdView<br>  -&gt; 广告窗口<br>  -&gt; eventType=&#x27;show&#x27; 上报<br></code></pre></td></tr></table></figure>
+
+<p>窗口属于：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">io.legado.app.release/io.legado.app.ui.main.MainActivity<br></code></pre></td></tr></table></figure>
+
+<p>而不是独立 Activity 或系统悬浮窗。</p>
+<h3 id="为什么普通权限和单域名阻断不够"><a href="#为什么普通权限和单域名阻断不够" class="headerlink" title="为什么普通权限和单域名阻断不够"></a>为什么普通权限和单域名阻断不够</h3><p>运行时能排除以下方案作为可靠修复：</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>为什么不足</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>撤销悬浮窗权限</td>
+<td>广告窗口是 Activity 的 APPLICATION 子窗口，<code>appop=NONE</code></td>
+</tr>
+<tr>
+<td>把 <code>disableT=0</code> 当总开关</td>
+<td>该值出现时仍会展示</td>
+</tr>
+<tr>
+<td>只看屏幕有无弹窗</td>
+<td>不可见窗口仍可上报 <code>show</code></td>
+</tr>
+<tr>
+<td>封一个 <code>cyou</code> 子域</td>
+<td>子域和 <code>channelCode</code> 会变化，缓存配置也可能继续工作</td>
+</tr>
+<tr>
+<td>删除全部书源</td>
+<td>空书架仍能初始化广告层</td>
+</tr>
+<tr>
+<td>只隐藏窗口</td>
+<td>不能保证展示入口和统计事件不再执行</td>
+</tr>
+</tbody></table>
+<p>此时优先级已经很明确：先阻止注入生命周期初始化，而不是继续追每一个广告落地域名。</p>
+<h2 id="运行时广告域名"><a href="#运行时广告域名" class="headerlink" title="运行时广告域名"></a>运行时广告域名</h2><p>复测曾观察到由阅读应用主动拉起的外部 Activity。关键字段：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">launchedFromPackage=io.legado.app.release<br>cmp=com.tencent.mtt/.MainActivity<br></code></pre></td></tr></table></figure>
+
+<p>观察到的 URL 模板形如：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">https://&lt;random-subdomain&gt;.cyou:&lt;port&gt;?channelCode=&lt;random-token&gt;<br></code></pre></td></tr></table></figure>
+
+<p>也出现过 <code>k7w41.cc</code> 一类配置域名。</p>
+<p>能确认的是：</p>
+<ul>
+<li>外跳发起方是阅读应用，不是浏览器自行启动；</li>
+<li>落地 URL 包含随机子域和渠道参数；</li>
+<li>单封一个具体域名无法形成稳定修复。</li>
+</ul>
+<p>不能确认的是：</p>
+<ul>
+<li>每一个随机域名都来自同一个后端账户；</li>
+<li>标签页内容一定是该 APK 内嵌 SDK 直接生成；</li>
+<li>已抓到的单个落地页足以解释全部广告。</li>
+</ul>
+<p>因此网络阻断只适合作为诊断辅助。即使临时阻断某些域名后表面正常，也不能把它当作最终方案。</p>
+<h2 id="候选修补路线比较"><a href="#候选修补路线比较" class="headerlink" title="候选修补路线比较"></a>候选修补路线比较</h2><p>在确定注入生命周期是优先入口后，比较了几条路线。</p>
+<table>
+<thead>
+<tr>
+<th>路线</th>
+<th>优点</th>
+<th>不足</th>
+<th>本次决策</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>封域名&#x2F;改 DNS</td>
+<td>快速、可回滚</td>
+<td>域名单点、缓存、随机子域</td>
+<td>只作诊断</td>
+</tr>
+<tr>
+<td>撤销窗口权限</td>
+<td>系统层、无需改包</td>
+<td>目标窗口不走该系统权限</td>
+<td>排除</td>
+</tr>
+<tr>
+<td>LSPosed 运行时 Hook</td>
+<td>精准、可分入口</td>
+<td>实体机无 LSPosed，维护面大</td>
+<td>仅作预案</td>
+</tr>
+<tr>
+<td>Frida Hook</td>
+<td>调试灵活</td>
+<td>实体机无常驻 server，重启失效</td>
+<td>仅作验证工具</td>
+</tr>
+<tr>
+<td>只删载荷资源</td>
+<td>不改业务代码</td>
+<td>不知道加载关系，可能破坏引用</td>
+<td>不采用</td>
+</tr>
+<tr>
+<td>禁用注入生命周期</td>
+<td>静态生效、覆盖初始化整体</td>
+<td>需要重签名和数据处理</td>
+<td><strong>最终采用</strong></td>
+</tr>
+<tr>
+<td>直接换可信构建</td>
+<td>供应链风险最低</td>
+<td>数据迁移和版本兼容需要验证</td>
+<td>仍是最推荐的长期方向</td>
+</tr>
+</tbody></table>
+<p>本次的目标是“在不具备 LSPosed&#x2F;root 的实体机上恢复可用阅读环境”，所以选择小范围 DEX 修补。长期看，使用可校验的上游构建仍然是更稳妥的方案。</p>
+<h2 id="修补设计"><a href="#修补设计" class="headerlink" title="修补设计"></a>修补设计</h2><h3 id="只改两个生命周期入口"><a href="#只改两个生命周期入口" class="headerlink" title="只改两个生命周期入口"></a>只改两个生命周期入口</h3><p>修正后的父类行为：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs text">attachBaseContext(Context context)<br>  -&gt; Application.attachBaseContext(context)<br>  -&gt; App.a = context<br>  -&gt; App.b = this<br>  -&gt; return<br><br>onCreate()<br>  -&gt; Application.onCreate()<br>  -&gt; return<br></code></pre></td></tr></table></figure>
+
+<p>不再从这两个入口调用：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs text">initFeature(...)<br>featureHookPms(...)<br>动态插件初始化<br></code></pre></td></tr></table></figure>
+
+<p>原方法没有删除，而是改为不可达名称：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">disabledOriginalAttachBaseContext<br>disabledOriginalOnCreate<br></code></pre></td></tr></table></figure>
+
+<p>这样有两个好处：</p>
+<ul>
+<li>不删除大量字段、类和方法引用，降低 DEX 链接风险；</li>
+<li>保留原始字节码供比较和回退，不会把“删掉一段代码”误当成完整净化。</li>
+</ul>
+<h3 id="为什么只替换-classes4-dex"><a href="#为什么只替换-classes4-dex" class="headerlink" title="为什么只替换 classes4.dex"></a>为什么只替换 <code>classes4.dex</code></h3><p><code>com.sadfxg.fasg.App</code> 位于最后一个业务 DEX。替换该 DEX 而不是全包重建，可以最大限度保持：</p>
+<ul>
+<li>Manifest；</li>
+<li>其余业务 DEX；</li>
+<li>资源表与语言；</li>
+<li>assets；</li>
+<li>正常阅读代码；</li>
+<li>原有页面布局。</li>
+</ul>
+<p>未修改的敏感残留包括：</p>
+<ul>
+<li><code>resources.arsc</code> 中的空书架推广文案；</li>
+<li>欢迎页中的公众号提示；</li>
+<li>嵌套载荷资源；</li>
+<li>其它未被执行、但仍可由静态分析发现的注入类。</li>
+</ul>
+<p>这些残留是本次“可运行优先”的代价。修补目标是断开启动路径，而不是把所有静态痕迹都清除。</p>
+<h3 id="为什么保留导航与状态栏相关代码"><a href="#为什么保留导航与状态栏相关代码" class="headerlink" title="为什么保留导航与状态栏相关代码"></a>为什么保留导航与状态栏相关代码</h3><p>修补没有改动应用正常初始化中的主题、通知、协程和阅读组件。因为初始目标只是阻止注入基类生命周期，不应顺手重写业务初始化。这种保守边界也为后续无线网络异常排查提供了对照：</p>
+<ul>
+<li>如果普通 HTTP&#x2F;HTTPS 网络完全无法使用，就要先检查修补是否误伤；</li>
+<li>如果只是特定会话或链路慢，则应从网络层另查；</li>
+<li>最终实测两本 HTTPS 书在无线重连后可正常加载，说明业务网络未被删除。</li>
+</ul>
+<h2 id="重打包与签名"><a href="#重打包与签名" class="headerlink" title="重打包与签名"></a>重打包与签名</h2><p>修补后重新生成 DEX、替换到 APK，再重新签名。第一次实体机安装遇到：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">INSTALL_PARSE_FAILED_NO_CERTIFICATES:<br>No signature found ... version 2 or newer<br></code></pre></td></tr></table></figure>
+
+<p>这说明实体机安装路径要求 APK 带现代签名方案。随后生成同时包含 v1、v2、v3 的签名包，并完成验证：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs text">verified=true<br>v1=true<br>v2=true<br>v3=true<br></code></pre></td></tr></table></figure>
+
+<p>本次修补产物为本地生成的 APK，公开版不公开其绝对路径、精确大小、哈希或签名材料。复现时应记录自己的产物哈希，但不要把本地构建包当成官方发布物，也不建议把签名材料和 APK 一起分发。</p>
+<h2 id="实体机迁移流程"><a href="#实体机迁移流程" class="headerlink" title="实体机迁移流程"></a>实体机迁移流程</h2><p>设备条件在本次修复中很关键：</p>
+<ul>
+<li>非 root；</li>
+<li>不可调试；</li>
+<li>没有 LSPosed；</li>
+<li>原应用已安装；</li>
+<li>目标包与修补包签名不同。</li>
+</ul>
+<p>因此不能覆盖安装，必须先备份、卸载、安装新签名包、恢复数据。</p>
+<h3 id="1-在旧应用内制作完整备份"><a href="#1-在旧应用内制作完整备份" class="headerlink" title="1. 在旧应用内制作完整备份"></a>1. 在旧应用内制作完整备份</h3><p>通过 Legado 的正常界面完成本地备份，而不是使用普通 ADB backup，也不直接拷贝私有目录。备份归档包含：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><code class="hljs text">bookshelf.json<br>bookGroup.json<br>bookSource.json<br>rssSources.json<br>replaceRule.json<br>readRecord.json<br>searchHistory.json<br>sourceSub.json<br>txtTocRule.json<br>httpTTS.json<br>keyboardAssists.json<br>dictRule.json<br>servers.json<br>readConfig.json<br>shareReadConfig.json<br>themeConfig.json<br>config.xml<br></code></pre></td></tr></table></figure>
+
+<p>本次归档大小约为数 MB，包含 17 个条目并完成 ZIP 校验。公开版不保留该归档的精确大小、哈希或个人设备上的路径。备份完成后才卸载旧应用，因为卸载会清空应用私有数据。</p>
+<h3 id="2-安装、版本和签名核对"><a href="#2-安装、版本和签名核对" class="headerlink" title="2. 安装、版本和签名核对"></a>2. 安装、版本和签名核对</h3><p>使用通用流程：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-variable">$ADB</span> install <span class="hljs-string">&quot;<span class="hljs-variable">$PATCHED_APK</span>&quot;</span><br><span class="hljs-variable">$ADB</span> shell dumpsys package io.legado.app.release<br></code></pre></td></tr></table></figure>
+
+<p>设备侧核对结果应与下列字段一致：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs text">versionCode=15344<br>versionName=3.24.042718<br>apkSigningVersion=3<br></code></pre></td></tr></table></figure>
+
+<h3 id="3-启动与恢复"><a href="#3-启动与恢复" class="headerlink" title="3. 启动与恢复"></a>3. 启动与恢复</h3><p>进入应用后：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs text">我的<br>  -&gt; 备份与恢复<br>  -&gt; 恢复<br>  -&gt; 确定（未配置 WebDAV 时转入本地恢复）<br>  -&gt; 选择恢复文件<br>  -&gt; 系统文件选择器<br></code></pre></td></tr></table></figure>
+
+<p>这里有一个实际操作细节：需要在恢复选择器里明确选择“系统文件选择器”；另一个是应用自带选择器。本次只验证系统文件选择器可用。</p>
+<p>在文件较多时，用系统选择器内的文件名搜索比连续滑动可靠，避免误点同类文档。选中备份文件后，界面还会出现恢复确认对话框：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs text">子文件夹<br>legado<br>取消<br>确定<br></code></pre></td></tr></table></figure>
+
+<p>确认后重新启动。书架、书源、替换规则和阅读数据恢复，应用没有启动崩溃。</p>
+<p>公开版不写备份文件在个人设备上的具体目录、文件名和个人书架内容；复现时只需使用自己的备份路径，并确认该文件在卸载前已经完整导出。</p>
+<h2 id="验证设计"><a href="#验证设计" class="headerlink" title="验证设计"></a>验证设计</h2><p>此次验收不是只看“屏幕上有没有弹窗”，而是四条证据同时满足。</p>
+<h3 id="1-广告入口与窗口"><a href="#1-广告入口与窗口" class="headerlink" title="1. 广告入口与窗口"></a>1. 广告入口与窗口</h3><p>只检索文本日志，不保留广告图片：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-variable">$ADB</span> logcat <span class="hljs-literal">-d</span> <span class="hljs-literal">-v</span> threadtime |<br>  <span class="hljs-built_in">Select-String</span> <span class="hljs-literal">-Pattern</span> <span class="hljs-string">&#x27;StatCore|GoogleStat|ADView|showGameAdView|eventType=.show.|WindowLeaked|FATAL EXCEPTION&#x27;</span><br></code></pre></td></tr></table></figure>
+
+<p>连续冷启动结果：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs text">不新增 StatCore<br>不新增 show<br>不新增 ADView<br>不新增 WindowLeaked<br>不新增 FATAL EXCEPTION<br></code></pre></td></tr></table></figure>
+
+<h3 id="2-数据恢复"><a href="#2-数据恢复" class="headerlink" title="2. 数据恢复"></a>2. 数据恢复</h3><p>书架条目恢复，已读书目可打开，书源列表存在，替换规则可读取。公开记录不列出用户的具体书名和阅读进度。</p>
+<h3 id="3-业务网络仍可用"><a href="#3-业务网络仍可用" class="headerlink" title="3. 业务网络仍可用"></a>3. 业务网络仍可用</h3><p>补丁不能以断开正文请求为代价。后续在无线网络下重新打开多本 HTTPS 书源，正文正常加载；普通 HTTP 书源也可加载。这两类请求成功，排除了“补丁只是因为把所有网络访问误伤才看起来没广告”的可能。</p>
+<h3 id="4-反复冷启动"><a href="#4-反复冷启动" class="headerlink" title="4. 反复冷启动"></a>4. 反复冷启动</h3><p>在模拟器上先验证一次方向。对修补版连续进行多次独立冷启动，记录：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs text">Cycle  Start  StatCore  Show  ADView  Fatal  Resumed<br>1      OK     0         0     0       0      true<br>2      OK     0         0     0       0      true<br>3      OK     0         0     0       0      true<br></code></pre></td></tr></table></figure>
+
+<p>模拟器结果不等于实体机数据迁移成功，但能排除“修补后某次偶发启动才正常”的解释。实体机另行完成签名兼容和恢复实测。</p>
+<h2 id="书源层的后续分析"><a href="#书源层的后续分析" class="headerlink" title="书源层的后续分析"></a>书源层的后续分析</h2><p>修补阻断启动广告层之后，仍然要承认书源层风险没有因此消失。</p>
+<h3 id="普通-HTTP-书源路径"><a href="#普通-HTTP-书源路径" class="headerlink" title="普通 HTTP 书源路径"></a>普通 HTTP 书源路径</h3><p>该源正文使用 <code>id.booktxt@html</code>，当前章节地址没有 <code>&#123;&#39;webView&#39;: true&#125;</code> 标记。页面引用的脚本具有高风险的动态执行能力，但当前正文读取主要走普通 HTTP + HTML 解析，不能直接把页面脚本能力等同于执行证据。</p>
+<h3 id="强制-WebView-书源路径"><a href="#强制-WebView-书源路径" class="headerlink" title="强制 WebView 书源路径"></a>强制 WebView 书源路径</h3><p>该源的章节 URL 明确附加 <code>&#123;&#39;webView&#39;: true&#125;</code>，正文规则为 <code>.con@html</code>。这会把网页交给 WebView，扩大脚本执行与外跳面。</p>
+<h3 id="正确的风控边界"><a href="#正确的风控边界" class="headerlink" title="正确的风控边界"></a>正确的风控边界</h3><p>对书源问题采用以下策略：</p>
+<ul>
+<li>保留原件，先制作规则副本再改；</li>
+<li>先验证 URL 是否仍然可读；</li>
+<li>优先使用 HTTPS、简单规则、无 WebView、无远程脚本的版本；</li>
+<li>正文替换只能清理文字，不是浏览器沙箱；</li>
+<li>禁用单个源不等于停用已收藏书的旧 origin；</li>
+<li>任何书源策略都不能替代对 APK 启动注入层的隔离。</li>
+</ul>
+<p>本次没有把全部书源删除，也没有宣称上述两种书源规则已被完全净化。对于必须长期使用的复杂 WebView 源，更稳妥的方向是使用可信构建和隔离环境。</p>
+<h2 id="无线网络加载失败的独立排查"><a href="#无线网络加载失败的独立排查" class="headerlink" title="无线网络加载失败的独立排查"></a>无线网络加载失败的独立排查</h2><p>完成广告层修补后，又出现“无线网络下多本书无法获取正文，切回蜂窝网络正常”。这是另一个故障面，不能倒推成补丁破坏了全部网络。</p>
+<h3 id="先纠正错误证据"><a href="#先纠正错误证据" class="headerlink" title="先纠正错误证据"></a>先纠正错误证据</h3><p>有一次界面显示 <code>10/10 100%</code>，后来确认那是使用蜂窝网络时已经缓存的章节，不能当作无线请求成功。判断一次加载是否真的完成，需要看当前章节是否存在对应缓存文件，或直接打开未缓存的章节。</p>
+<h3 id="检查顺序"><a href="#检查顺序" class="headerlink" title="检查顺序"></a>检查顺序</h3><p>先做只读、可逆的对照：</p>
+<ol>
+<li>确认 Wi‑Fi 已连接并取得网络能力；</li>
+<li>检查应用 <code>INTERNET</code> 和网络状态权限；</li>
+<li>排除 VPN、系统代理、PAC 和针对应用的持久防火墙规则；</li>
+<li>对同一 URL 分别测无线与蜂窝的状态码、TLS、首包和总耗时；</li>
+<li>对比普通站点与目标书源域名；</li>
+<li>再重启应用或刷新无线会话。</li>
+</ol>
+<p>本次观察到：</p>
+<ul>
+<li>无线和蜂窝都能拿到 HTTP 200；</li>
+<li>目标书源的无线 TLS&#x2F;首包延迟明显高于蜂窝；</li>
+<li>某些时刻无线请求会超过客户端等待阈值；</li>
+<li>普通大型站点的无线请求仍可正常；</li>
+<li>IPv4 解析正常，IPv6 解析失败；</li>
+<li>系统曾记录进程后台态的网络阻断，随后在界面前台态解除；</li>
+<li>没有发现 VPN、系统代理或持久防火墙拦截。</li>
+</ul>
+<p>所以不能写成“无线完全断网”，也不能仅凭一行历史 <code>BLOCKED</code> 日志就修改系统网络策略。</p>
+<h3 id="可逆恢复"><a href="#可逆恢复" class="headerlink" title="可逆恢复"></a>可逆恢复</h3><p>刷新一次无线会话，保持原 SSID 和配置不变：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-variable">$ADB</span> shell <span class="hljs-string">&quot;cmd wifi set-wifi-enabled disabled; sleep 2; cmd wifi set-wifi-enabled enabled&quot;</span><br></code></pre></td></tr></table></figure>
+
+<p>随后等待重新连接、重启应用并打开未缓存的章节。本次无线重连后，多本 HTTPS 书源正文能够正常加载。广告日志检索仍为零，说明这次恢复不是靠重新启用广告层换来的。</p>
+<h3 id="复测时要避免的误判"><a href="#复测时要避免的误判" class="headerlink" title="复测时要避免的误判"></a>复测时要避免的误判</h3><ul>
+<li>不能把已缓存进度当作当前网络成功；</li>
+<li>不能用一个域名的成功证明全部书源恢复；</li>
+<li>不能把慢速 TLS 误判成证书错误；</li>
+<li>不能把一次成功写成网络问题永久解决；</li>
+<li>不能用改 DNS、关闭 IPv6 等副作用大的系统操作代替对照测试。</li>
+</ul>
+<p>更稳妥的实践是保留可回退的网络重连步骤，同时把书源页面、客户端超时和链路时延分开评估。</p>
+<h2 id="最终验证记录"><a href="#最终验证记录" class="headerlink" title="最终验证记录"></a>最终验证记录</h2><p>修补后的核验分为四层：</p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>检查结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>APK 结构</td>
+<td>只替换目标业务 DEX；Manifest、资源表和其它业务 DEX 未改</td>
+</tr>
+<tr>
+<td>签名安装</td>
+<td>v1&#x2F;v2&#x2F;v3 签名；实体机安装成功；版本与原包一致</td>
+</tr>
+<tr>
+<td>数据恢复</td>
+<td>书架、书源、规则、阅读数据恢复；未丢失可核对条目</td>
+</tr>
+<tr>
+<td>运行行为</td>
+<td>多次冷启动无 <code>StatCore</code>&#x2F;<code>ADView</code>&#x2F;<code>show</code>；正文可读；无启动崩溃</td>
+</tr>
+</tbody></table>
+<p>这些结论的验收窗口是本次安装后的连续冷启动与阅读复测，不等同于对所有未来运行状态的保证。模拟器上的重复启动用于确认修补方向，实体机则另行完成签名兼容、数据恢复和无线网络复测。</p>
+<p>已知的剩余风险：</p>
+<ol>
+<li>修补包为本地自签，不能视作官方可信构建；</li>
+<li>资源中残留推广文案与公众号文案；</li>
+<li>注入相关类、assets 载荷和远程对话框模型仍可被静态找到；</li>
+<li>页面级广告、WebView 动态脚本和外跳仍需按书源单独治理；</li>
+<li>无线链路对部分书源存在慢速和偶发超时，不能据此宣称网络永久稳定；</li>
+<li>补丁验证窗口有限，不覆盖所有未来下发路径。</li>
+</ol>
+<p>最终判断是：</p>
+<ul>
+<li><strong>已达成</strong>：阻断已确认的启动注入广告展示层，恢复实体机阅读数据；</li>
+<li><strong>未宣称</strong>：清除全部推广资源、净化全部书源网页或替代官方构建；</li>
+<li><strong>仍建议</strong>：长期使用可校验来源的正常构建；必须使用此样本时，保持可回退备份并避免登录敏感账号或使用含敏感 Cookie 的源。</li>
+</ul>
+<h2 id="可复现的通用命令"><a href="#可复现的通用命令" class="headerlink" title="可复现的通用命令"></a>可复现的通用命令</h2><p>以下命令省略所有个人设备标识和绝对路径。先设置自己的变量：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-variable">$ADB</span> = <span class="hljs-string">&quot;adb&quot;</span><br><span class="hljs-variable">$DEVICE</span> = <span class="hljs-string">&quot;&lt;device-serial&gt;&quot;</span><br><span class="hljs-variable">$PATCHED_APK</span> = <span class="hljs-string">&quot;&lt;your-patched-apk&gt;&quot;</span><br><span class="hljs-variable">$BACKUP</span> = <span class="hljs-string">&quot;&lt;legado-backup.zip&gt;&quot;</span><br></code></pre></td></tr></table></figure>
+
+<p>安装并核对版本：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs powershell">&amp; <span class="hljs-variable">$ADB</span> <span class="hljs-literal">-s</span> <span class="hljs-variable">$DEVICE</span> install <span class="hljs-variable">$PATCHED_APK</span><br>&amp; <span class="hljs-variable">$ADB</span> <span class="hljs-literal">-s</span> <span class="hljs-variable">$DEVICE</span> shell dumpsys package io.legado.app.release<br></code></pre></td></tr></table></figure>
+
+<p>重启应用并只检索文本日志：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs powershell">&amp; <span class="hljs-variable">$ADB</span> <span class="hljs-literal">-s</span> <span class="hljs-variable">$DEVICE</span> logcat <span class="hljs-literal">-c</span><br>&amp; <span class="hljs-variable">$ADB</span> <span class="hljs-literal">-s</span> <span class="hljs-variable">$DEVICE</span> shell am force<span class="hljs-literal">-stop</span> io.legado.app.release<br>&amp; <span class="hljs-variable">$ADB</span> <span class="hljs-literal">-s</span> <span class="hljs-variable">$DEVICE</span> shell am <span class="hljs-built_in">start</span> <span class="hljs-literal">-W</span> `<br>  <span class="hljs-literal">-n</span> io.legado.app.release/io.legado.app.ui.welcome.WelcomeActivity<br><span class="hljs-built_in">Start-Sleep</span> <span class="hljs-literal">-Seconds</span> <span class="hljs-number">8</span><br>&amp; <span class="hljs-variable">$ADB</span> <span class="hljs-literal">-s</span> <span class="hljs-variable">$DEVICE</span> logcat <span class="hljs-literal">-d</span> <span class="hljs-literal">-v</span> threadtime |<br>  <span class="hljs-built_in">Select-String</span> <span class="hljs-literal">-Pattern</span> <span class="hljs-string">&#x27;StatCore|GoogleStat|ADView|showGameAdView|eventType=.show.|WindowLeaked|FATAL EXCEPTION&#x27;</span><br></code></pre></td></tr></table></figure>
+
+<p>核对产物哈希：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-built_in">Get-FileHash</span> <span class="hljs-literal">-Algorithm</span> SHA256 <span class="hljs-literal">-LiteralPath</span> <span class="hljs-variable">$PATCHED_APK</span><br><span class="hljs-built_in">Get-FileHash</span> <span class="hljs-literal">-Algorithm</span> SHA256 <span class="hljs-literal">-LiteralPath</span> <span class="hljs-variable">$BACKUP</span><br></code></pre></td></tr></table></figure>
+
+<p>执行任何安装前，先核对哈希、确认原应用数据已完整备份、保留原 APK 副本，并做好回退计划。</p>
+<h2 id="复盘：哪些判断被推翻"><a href="#复盘：哪些判断被推翻" class="headerlink" title="复盘：哪些判断被推翻"></a>复盘：哪些判断被推翻</h2><p>这次调查最值得记录的不是一次就成功，而是几次错误的收束方式：</p>
+<ol>
+<li><strong>“禁用某本书源就能解决”</strong>：被空书架仍有广告层初始化推翻。</li>
+<li><strong>“没看到弹窗就没有展示”</strong>：被不可见窗口仍上报 <code>show</code> 推翻。</li>
+<li><strong>“封一个广告域名就能长期解决”</strong>：被随机子域和缓存配置推翻。</li>
+<li><strong>“修补只是删掉网络初始化”</strong>：被修补版普通 HTTP&#x2F;HTTPS 正文仍可加载、无线重连后多本书成功加载推翻。</li>
+<li><strong>“缓存进度代表当前网络成功”</strong>：被确认旧蜂窝缓存后被推翻。</li>
+<li><strong>“系统日志出现 BLOCKED 就等于当前被禁网”</strong>：被前台态有效状态和实测网络对照推翻。</li>
+</ol>
+<p>这些修正过程提示了一个更通用的方法：</p>
+<blockquote>
+<p>先确定故障发生在哪个进程层、哪个生命周期、哪个请求层，再用对应类型的证据验证。不要用截图替代日志，不要用单个域名替代协议行为，不要用一次缓存命中替代网络复现。</p>
+</blockquote>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/android/" class="print-no-link">#android</a>
+      
+        <a href="/tags/reverse-engineering/" class="print-no-link">#reverse-engineering</a>
+      
+        <a href="/tags/apk/" class="print-no-link">#apk</a>
+      
+        <a href="/tags/adware/" class="print-no-link">#adware</a>
+      
+        <a href="/tags/malware-analysis/" class="print-no-link">#malware-analysis</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>某流传版本开源阅读软件注入广告的修复</div>
+      <div>https://xyyr-c.github.io/2026/11/27/某流传版本开源阅读软件注入广告的修复/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>xyyr</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月27日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/10/10/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="深度学习笔记">
+                        <span class="hidden-mobile">深度学习笔记</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+  <div id="gitalk-container"></div>
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#gitalk-container', function() {
+      Fluid.utils.createCssLink('/css/gitalk.css')
+      Fluid.utils.createScript('https://lib.baomitu.com/gitalk/1.8.0/gitalk.min.js', function() {
+        var options = Object.assign(
+          {"clientID":"Ov23liOzmAtwEFUyS6IV","clientSecret":"430e9946d3d88b2b9d10d34d9ace5dda909038d5","repo":"xyyr-c.github.io","owner":"xyyr-c","admin":["xyyr-c"],"language":"zh-CN","labels":["Gitalk"],"perPage":10,"pagerDirection":"last","distractionFreeMode":false,"createIssueManually":false,"proxy":"https://cors-anywhere.azm.workers.dev/https://github.com/login/oauth/access_token"},
+          {
+            id: '2343a7beed6e356d0ac1b88c500c7887'
+          }
+        )
+        var gitalk = new Gitalk(options);
+        gitalk.render('gitalk-container');
+      });
+    });
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/js/scrollAnimation.js"></script>
+<script src="/js/particle.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+<script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"debug":false,"model":{"jsonPath":"/live2dw/assets/22.2017.cba-normal.model.json"},"display":{"position":"left","width":300,"height":600,"hOffset":-60,"vOffset":-150},"mobile":{"show":true},"react":{"opacity":0.7},"log":false});</script></body>
+</html>
